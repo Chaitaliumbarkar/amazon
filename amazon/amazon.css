@@ -1,0 +1,748 @@
+* {
+  margin: 0%;
+  border: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  background-image: url("image/laptop.jpg");
+  background-color: rgba(245, 234, 175, 0.8)
+}
+
+.navbar {
+  height: 60px;
+  background-color: #221d1d;
+  color: aliceblue;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.nav-logo {
+  width: 80px;
+  height: 55px;
+}
+
+.logo {
+  background-image: url("data:image/png;base64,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");
+  height: 55px;
+  width: 80px;
+  background-size: cover;
+}
+.border {
+  border: 2px solid transparent;
+}
+.border:hover {
+  border: 1px solid white;
+}
+.add-first {
+  color: #cccccc;
+  font-size: 0.8rem;
+  margin-left: 15px;
+}
+.add-second {
+  font-size: 0.9rem;
+  margin-left: 3px;
+}
+.add-icon {
+  display: flex;
+  align-items: center;
+}
+.nav-search {
+  display: flex;
+  justify-content: space-evenly;
+  margin-left: 10px;
+  width: 640px;
+  height: 30px;
+  border: none;
+  border-radius: 4px;
+}
+.nav-search:hover {
+  border: 2px solid rgb(231, 100, 52);
+}
+.search-select {
+  border: none;
+  font-size: 12px;
+  background-color: #f3f3f3;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  width: 50px;
+  text-align: center;
+  border: none;
+  color: #666464;
+}
+.search-input {
+  width: 100%;
+  border: none;
+}
+.search-icon {
+  background-color: #f8a150;
+  width: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #1d1a1a;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+span {
+  font-size: 0.7rem;
+}
+.nav-sec {
+  font-size: 0.85rem;
+  font-weight: bolder;
+}
+.nav-cart i {
+  font-size: 28px;
+}
+.nav-cart {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+/* next row */
+.pannel {
+  background-color: #1d2225;
+  height: 40px;
+  display: flex;
+  color: white;
+
+  align-items: center;
+}
+.option-pannel p {
+  display: inline;
+  width: 100%;
+  font-size: 0.85rem;
+  margin-left: 15px;
+}
+.pannel-deals {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-left: 48%;
+}
+.all-pannel {
+  margin-left: 15px;
+  margin-right: 30px;
+}
+.first-img {
+  background-image: url("https://m.media-amazon.com/images/I/81hIlE5xocL._SX3000_.jpg");
+  height: 300px;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.first-mssg {
+  background-color: #f6f6f6;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  width: 95%;
+  margin-bottom: 25px;
+}
+.first-mssg a {
+  color: #007181;
+}
+.shop {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: rgba(252, 233, 129, 0.8);
+}
+.box {
+  height:300px;
+  width: 300px;
+  background-color: #ffffff;
+  padding: 20px 0px 35px;
+  margin-top: 15px;
+margin-bottom: 40px;
+}
+.box1-img {
+  background-image: url(" https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/Stores-Gaming/FinalGraphics/Fuji_Gaming_store_Dashboard_card_1x_EN._SY304_CB564799420_.jpg");
+  background-size: cover;
+  height: 250px;
+}
+.boxx {
+  margin-left: 30px;
+  margin-right: 30px;
+}
+.boxx h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.boxx p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #2162a1;
+}
+
+.box2-img {
+  background-image: url("https://images-eu.ssl-images-amazon.com/images/G/31/img24hp/exchange/mela/main/f/Low_PC_CC_379x304_printerm._SY304_CB788581119_.jpg");
+  background-size: cover;
+  height: 250px;
+}
+.boxx h3 {
+  margin-bottom: 10px;
+}
+.box3-img {
+  background-image: url("https://images-eu.ssl-images-amazon.com/images/G/31/img22/WLA/2025/Sanjay_PrimeDay/MSO/Desktop_-_CC_Low_Res._SY304_CB790368071_.jpg");
+  background-size: cover;
+  height: 250px;
+}
+.box4-img {
+  background-image: url("https://images-eu.ssl-images-amazon.com/images/G/31/IN-Events/Shankhadip/PrimeDay25/PD25_PC_CC_Plat_1x._SY304_CB788559840_.jpg");
+  background-size: cover;
+  height: 250px;
+}
+
+.b {
+  display: flex;
+    justify-content: center;
+}
+.s-b1 {
+  height:350px;
+  width: 300px;
+  background-color: #ffffff;
+  padding: 10px 0px 35px;
+  margin-top: 15px;
+  justify-content: center;
+  
+}
+.s-b1 h2{
+  margin-left: 20px;
+}
+.r2-r1{
+  display: flex;
+
+}
+.r2-r2{
+  display: flex;
+}
+.Dining{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/launchpad/2023/Gateway/January/DesktopQuadCat_186x116_LP-HP_B08MYX5Q2W_01.23._SY116_CB619238939_.jpg"); 
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Dresses{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AMAZON_FASHION/2023/LuxuryStores/Spring-23/GW/Quad_Cards/Spring/LSS23_SPRING_DT_CAT_CARD_2_x1._SY116_CB595261253_.jpg"); 
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.knits{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AMAZON_FASHION/2023/LuxuryStores/Spring-23/GW/Quad_Cards/Spring/LSS23_SPRING_DT_CAT_CARD_3_x1._SY116_CB595261253_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.bath{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/DiscoTec/2024/HomeLifestyle/HomeSummerFlip/Homepage/QuadCards/Home_Flip_Summer_2024_318_HP_NewArrivals_QuadCard_D_04_1x._SY116_CB555960040_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Dk{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/DiscoTec/2024/HomeLifestyle/HomeSummerFlip/Homepage/QuadCards/Home_Flip_Summer_2024_315_HP_NewArrivals_QuadCard_D_01_1x._SY116_CB555960040_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Improvement{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/DiscoTec/2024/HomeLifestyle/HomeSummerFlip/Homepage/QuadCards/Home_Flip_Summer_2024_316_HP_NewArrivals_QuadCard_D_02_1x._SY116_CB555960040_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.decor{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/DiscoTec/2024/HomeLifestyle/HomeSummerFlip/Homepage/QuadCards/Home_Flip_Summer_2024_317_HP_NewArrivals_QuadCard_D_03_1x._SY116_CB555960040_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Jackets{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AMAZON_FASHION/2023/LuxuryStores/Spring-23/GW/Quad_Cards/Spring/LSS23_SPRING_DT_CAT_CARD_1_x1._SY116_CB595261253_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.jewelry{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AMAZON_FASHION/2023/LuxuryStores/Spring-23/GW/Quad_Cards/Spring/LSS23_SPRING_DT_CAT_CARD_4_x1._SY116_CB595261253_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Home{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/launchpad/2023/Gateway/January/DesktopQuadCat_186x116_home_B08RCCP3HV_01.23._SY116_CB619238939_.jpg");
+  background-size: cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.second{
+  display: flex;
+  background-color: rgba(250, 234, 144, 0.8);
+  justify-content: space-evenly;
+  padding-bottom: 40px;
+ 
+}
+.kitechn{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/launchpad/2023/Gateway/January/DesktopQuadCat_186x116_kitchen_B0126LMDFK_01.23._SY116_CB619238939_.jpg");
+background-size: cover;
+width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+
+  
+}
+.health{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/launchpad/2023/Gateway/January/DesktopQuadCat_186x116_health-beauty_B07662GN57_01.23._SY116_CB619238939_.jpg");
+background-size: cover;
+width: 120px;
+height: 100px;
+margin: 10px 10px 10px 0px;
+
+}
+.r2-r2{
+  display: flex;
+}
+.cooker{
+  background-image: url("https://m.media-amazon.com/images/I/313wAT6Iy2L._SY160_.jpg");
+background-size: cover;
+width: 250px;
+height: 130px;
+margin: 10px 10px 10px 0px;
+
+
+
+}
+.coffee{
+  background-image: url("https://m.media-amazon.com/images/I/21W7-lndINL._SY75_.jpg");
+  background-size: cover;
+  width: 75px;
+height: 80px;
+margin: 10px 10px 10px 0px;
+}
+.pots{
+background-image: url("https://m.media-amazon.com/images/I/21B-NkA9p-L._SY75_.jpg");
+width: 75px;
+height: 80px;
+margin: 10px 10px 10px 0px;
+}
+.kettels{
+  background-image: url("https://m.media-amazon.com/images/I/217GQ1a2QzL._SY75_.jpg");
+  width: 75px;
+height: 80px;
+margin: 10px 10px 10px 0px;
+
+}
+.scroll-h{
+  background-color: rgba(245, 234, 175, 0.8);
+  
+  
+  
+}
+
+.scroll-img img{
+  margin: 17px;
+  
+
+}
+.scroll{
+  background-color: white;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  
+}
+.scroll h2{
+  padding-left: 30px;
+  padding-top:30px ;
+}
+.back{
+  background-color: rgb(238, 237, 237);
+  
+  width: 40px;
+  height: 90px;
+ display: flex;
+align-items: center;
+ justify-content: center;
+ font-size: 40px;
+z-index: 1;
+position: absolute;
+margin-top: 60px;
+
+ 
+
+}
+.move{
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  width: 40px;
+  height: 90px;
+  background-color: rgb(238, 237, 237);
+   font-size: 40px;
+    z-index: 1;
+    position: absolute;
+   margin-left: 1265px;
+   margin-top: 60px;
+
+    
+}
+.ride{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAUOct2024/RideOn._SY116_CB545223412_.jpg");
+  background-size:contain;  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.doll{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAUOct2024/DollDoll_House._SY116_CB545223412_.jpg");
+  background-size:contain;
+ 
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Building{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAUOct2024/BuildingConstruction._SY116_CB545223412_.jpg");
+  background-size:contain;
+  
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.swimming{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAUOct2024/SwimmingPool._SY116_CB545223412_.jpg");
+  background-size:contain;
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.Smartphones{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/Smartphone_1x._SY116_CB566164844_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Headphones{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/Headphone_1x._SY116_CB566164844_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+
+}.Watches{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/Watches_1x._SY116_CB566164844_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.Tablets{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/Tablet_1x._SY116_CB566164844_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.s-b1 p{
+  font-size: 12px;
+
+}
+.headd{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Headphones._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.tab{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Tablets._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.gaming{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Gaming._SY116_CB549022351_.jpg");
+  background-size:contain;
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.speakers{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Speakers._SY116_CB549022351_.jpg");
+  background-size:contain;
+  width: 120px;
+  height: 100px;
+  margin: 20px 10px 10px 0px;
+}
+.Makeup{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Make-up._SY116_CB558654384_.jpg");
+  background-size:contain;
+  width: 120px;
+  height: 100px;
+  margin: 0px 10px 10px 0px;
+}
+.Brushes{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Brushes._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Sponges{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Sponges._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 0px 10px 10px 0px;
+}
+.Mirrors{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Mirrors._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.book{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Books._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.PC{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Desktops._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.fashion{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Fashion._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Beauty{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2025/Q1DefectReduction/Fuji_Defect_Reduction_1x_Beauty._SY116_CB549022351_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Laptop{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_laptop._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Hard{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Hard_Drives._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.pcs{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Accessories._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Monitors{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/DskBTFQuadCards/Fuji_BTF_Quad_Cards_1x_Desktops._SY116_CB558654384_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Women{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/WomenWatches_1x._SY116_CB564394432_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Men{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/MenWatches_1x._SY116_CB564394432_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Boys{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/BoyWatches_1x._SY116_CB564394432_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Girls{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/GirlWatches_1x._SY116_CB564394432_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+
+.Cycling{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Sept/Cycling_1X._SY116_CB563192628_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Running{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Sept/Running_1X._SY116_CB563192628_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Exercise{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Sept/ExerciseAndFitness_1X._SY116_CB563192628_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.Golf{
+  background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Sept/Golf_1X._SY116_CB563192628_.jpg");
+  background-size:cover;
+  width: 120px;
+  height: 100px;
+  margin: 10px 10px 10px 0px;
+}
+.last{
+  background-color: #ffffff;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.singin{
+  
+  padding: 40px;
+  border-bottom: 1px solid rgb(219, 217, 217);
+  border-top: 1px solid rgb(219, 217, 217);
+  text-align: center;
+}
+.singin h2{
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.in{
+  padding: 0px 15px 0px 15px;
+  font-size: 13px;
+  width: 135px;
+  height: 30px;
+  border-radius: 50px;
+  border: none;
+  background-color: #ffce12;
+  margin-bottom: 10px;
+
+}
+.singin p{
+  font-size: 11px;
+}
+.backto{
+  background-color: #313b47;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+ align-items: center;
+ color: white;
+ font-size: 13px;
+}
+.f-main{
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #232f3e;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid #5a5858;
+
+}
+.ff-main{
+ 
+  
+  background-color: #1c2127;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid #5a5858;
+
+}
+.ll{
+  display: flex;
+width: 950px;
+  justify-content: space-evenly;
+  margin-left: 200px;
+  margin-bottom: 90px;
+}
+.m-s{
+    background-color: #171f2b;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.f-main p{
+  color: #DDDDDD;
+  font-size: 14px;
+  padding: 5px;
+}
+.ff-main p{
+  color: #999999;
+  font-size: 12px;
+  padding: 5px;
+}
+.f-main h3{
+  color: #ffffff;
+  font-size: 14px;
+  padding: 5px;
+}
+.m-s img{
+  margin-right: 25px;
+  margin-top: 5px;
+}
+.english{
+ border:1px solid #848688;
+ color:#DDDDDD;
+ padding: 10px 10px 10px 10px ;
+ font-size: 13px;
+ display: block;
+ height: 15px;
+ margin-right: 10px;
+
+}
+
+.f-main p:hover{
+  text-decoration: underline;
+}
+.ff-main p:hover{
+  text-decoration: underline;
+}
+.am{
+  font-size: 12px;
+  color: #DDDDDD;
+}
+#amm{
+  color: #DDDDDD;
+  margin-left: 60px;
+  text-align: center;
+}
